@@ -284,7 +284,7 @@ async def forgot_password(
     await db.commit()
 
     reset_link = (
-        f"http://localhost:5173/reset-password?token={raw_token}"
+        f"https://login-page-mu-blue.vercel.app/reset-password?token={raw_token}"
     )
 
     try:
