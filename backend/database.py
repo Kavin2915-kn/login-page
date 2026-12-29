@@ -18,7 +18,9 @@ PLACEHOLDER_MARKERS = ("YOUR_DB_PASSWORD", "YOUR_REGION", "YOUR_PROJECT_REF")
 
 def validate_database_url(raw_url: str | None) -> str:
     if not raw_url or not raw_url.strip():
-        raise ValueError("DATABASE_URL is missing in .env file.")
+        raise ValueError(
+            "DATABASE_URL is missing. Set it in .env (local) or Render Environment Variables (production)."
+        )
 
     url = raw_url.strip()
     found_placeholders = [m for m in PLACEHOLDER_MARKERS if m in url]
@@ -26,7 +28,7 @@ def validate_database_url(raw_url: str | None) -> str:
         joined = ", ".join(found_placeholders)
         raise ValueError(
             f"DATABASE_URL still contains placeholder values ({joined}). "
-            "Open .env and replace DATABASE_URL with your real Supabase Session pooler URI "
+            "Replace DATABASE_URL with your real Supabase Session pooler URI "
             "from Supabase Dashboard -> Connect -> Connection string -> Session pooler."
         )
     return url

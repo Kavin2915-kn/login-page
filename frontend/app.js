@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const API_URL = (window.AUTHFLOW_CONFIG?.API_URL || "http://127.0.0.1:8000").replace(/\/+$/, "");
+  const API_URL = (window.AUTHFLOW_CONFIG?.API_URL ?? "").replace(/\/+$/, "");
 
   const EYE_ICON = `
     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -66,6 +66,11 @@
 
     if (password.length < 6) {
       setMessage("Password must contain at least 6 characters.", "error");
+      return;
+    }
+
+    if (!API_URL) {
+      setMessage("Backend API URL is not configured in frontend/config.js.", "error");
       return;
     }
 
